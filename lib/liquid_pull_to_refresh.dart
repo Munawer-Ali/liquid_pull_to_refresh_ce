@@ -232,9 +232,9 @@ class LiquidPullToRefreshState extends State<LiquidPullToRefresh>
     _valueColor = _positionController.drive(
       ColorTween(
               begin: (widget.color ?? theme.colorScheme.secondary)
-                  .withOpacity(0.0),
+                  .withValues(alpha: 0.0),
               end: (widget.color ?? theme.colorScheme.secondary)
-                  .withOpacity(1.0))
+                  .withValues(alpha: 1.0))
           .chain(CurveTween(
               curve: const Interval(0.0, 1.0 / _kDragSizeFactorLimit))),
     );
@@ -456,7 +456,7 @@ class LiquidPullToRefreshState extends State<LiquidPullToRefresh>
     _positionController.value =
         newValue.clamp(0.0, 1.0); // this triggers various rebuilds
     if (_mode == _LiquidPullToRefreshMode.drag &&
-        _valueColor.value!.alpha == 0xFF)
+        _valueColor.value!.a == 1.0)
       _mode = _LiquidPullToRefreshMode.armed;
   }
 

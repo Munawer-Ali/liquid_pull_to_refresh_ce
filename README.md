@@ -1,3 +1,18 @@
+# liquid_pull_to_refresh_ce
+
+[![pub package](https://img.shields.io/pub/v/liquid_pull_to_refresh_ce.svg)](https://pub.dev/packages/liquid_pull_to_refresh_ce)
+
+A maintained fork of [liquid_pull_to_refresh](https://pub.dev/packages/liquid_pull_to_refresh) by Ayush Agarwal, which has not been released since January 2022. Same API.
+
+**Switching from liquid_pull_to_refresh:** change the dependency to `liquid_pull_to_refresh_ce: ^3.1.0` and imports to `package:liquid_pull_to_refresh_ce/liquid_pull_to_refresh.dart`.
+
+**What's fixed in this fork**
+- Your list is no longer detached and rebuilt on every tap at the top (#78, #69)
+- No `setState` after dispose when the widget is removed mid-animation
+- Current Flutter, no deprecation warnings, tests
+
+---
+
 <div align="center"><img src="https://github.com/aagarwal1012/Liquid-Pull-To-Refresh/blob/master/display/cover.png?raw=true"/></div>
 
 # <div align="center">Liquid Pull To Refresh</div>
@@ -47,7 +62,7 @@ Add this to your package's `pubspec.yaml` file:
 
 ```yaml
 dependencies:
-  liquid_pull_to_refresh: ^3.0.1
+  liquid_pull_to_refresh_ce: ^3.0.1
 ```
 
 ### 2. Install it
@@ -71,7 +86,7 @@ $ flutter packages get
 Now in your `Dart` code, you can use: 
 
 ```dart
-import 'package:liquid_pull_to_refresh/liquid_pull_to_refresh.dart';
+import 'package:liquid_pull_to_refresh_ce/liquid_pull_to_refresh.dart';
 ```
 
 
@@ -166,3 +181,15 @@ This project follows the [all-contributors](https://github.com/all-contributors/
 
 # License
 Liquid-Pull-To-Refresh is licensed under `MIT license`. View [license](https://github.com/aagarwal1012/Liquid-Pull-To-Refresh/blob/master/LICENSE).
+
+
+## FAQ
+
+**Is liquid_pull_to_refresh still maintained?**
+The original package has not had a release since 2022. `liquid_pull_to_refresh_ce` is a maintained fork with the same API.
+
+**liquid_pull_to_refresh rebuilds my list on every tap?**
+Fixed in `liquid_pull_to_refresh_ce`: the child keeps its place in the widget tree while you pull.
+
+**Where do I report bugs?**
+On the [issue tracker](https://github.com/Munawer-Ali/liquid_pull_to_refresh_ce/issues).

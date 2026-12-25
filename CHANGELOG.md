@@ -1,3 +1,12 @@
+## [3.1.0]
+
+First release as `liquid_pull_to_refresh_ce`, a maintained fork of `liquid_pull_to_refresh` 3.0.1.
+
+* The child stays at the same place in the widget tree, no re-parenting on every touch at the top.
+* `_dismiss` checks `mounted`.
+* Replaced deprecated `withOpacity` / `Color.alpha`.
+* Requires Dart 3.6 / Flutter 3.27.
+
 ## 3.0.1
 * Fixed Deprecated Methods that are no longer used.
 * General code cleanup.

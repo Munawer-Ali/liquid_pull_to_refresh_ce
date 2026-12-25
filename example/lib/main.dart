@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:liquid_pull_to_refresh/liquid_pull_to_refresh.dart';
+import 'package:liquid_pull_to_refresh_ce/liquid_pull_to_refresh.dart';
 
 void main() => runApp(const MyApp());
 

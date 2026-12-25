@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:liquid_pull_to_refresh/liquid_pull_to_refresh.dart';
+import 'package:liquid_pull_to_refresh_ce/liquid_pull_to_refresh.dart';
 
 class _Tracker extends StatefulWidget {
   const _Tracker({required this.onDeactivate});

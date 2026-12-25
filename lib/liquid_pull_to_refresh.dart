@@ -334,6 +334,7 @@ class LiquidPullToRefreshState extends State<LiquidPullToRefresh>
   // Stop showing the progress indicator.
   Future<void> _dismiss(_LiquidPullToRefreshMode newMode) async {
     await Future<void>.value();
+    if (!mounted) return;
     // This can only be called from _show() when refreshing and
     // _handleScrollNotification in response to a ScrollEndNotification or
     // direction change.
@@ -573,14 +574,13 @@ class LiquidPullToRefreshState extends State<LiquidPullToRefresh>
           onNotification: _handleGlowNotification, child: widget.child),
     );
 
-    if (_mode == null) {
-      assert(_dragOffset == null);
-      assert(_isIndicatorAtTop == null);
-      return child;
-    }
-    assert(_dragOffset != null);
-    assert(_isIndicatorAtTop != null);
+    final idle = _mode == null;
+    assert(!idle || (_dragOffset == null && _isIndicatorAtTop == null));
+    assert(idle || (_dragOffset != null && _isIndicatorAtTop != null));
 
+    // The child always sits at the same place in the tree. Returning it
+    // directly while idle and inside a Stack while dragging re-parented the
+    // whole scrollable on every tap at the top of the list.
     return Stack(
       children: <Widget>[
         AnimatedBuilder(
@@ -590,91 +590,95 @@ class LiquidPullToRefreshState extends State<LiquidPullToRefresh>
             if (widget.showChildOpacityTransition) {
               return Opacity(
                   // -0.01 is done for elasticOut curve
-                  opacity: (widget.showChildOpacityTransition)
-                      ? (_childOpacityAnimation.value - (1 / 3) - 0.01)
-                          .clamp(0.0, 1.0)
-                      : 1.0,
+                  opacity: idle
+                      ? 1.0
+                      : (_childOpacityAnimation.value - (1 / 3) - 0.01)
+                          .clamp(0.0, 1.0),
                   child: child);
             }
             return Transform.translate(
-              offset: new Offset(0.0, _positionController.value * height * 1.5),
+              offset: Offset(
+                  0.0, idle ? 0.0 : _positionController.value * height * 1.5),
               child: child,
             );
           },
         ),
-        AnimatedBuilder(
-          animation: Listenable.merge([
-            _positionController,
-            _springController,
-            _showPeakController,
-          ]),
-          builder: (BuildContext buildContext, Widget? child) {
-            return ClipPath(
-              clipper: CurveHillClipper(
-                centreHeight: height,
-                curveHeight: height / 2 * _springAnimation.value, // 50.0
-                peakHeight: height *
-                    3 /
-                    10 *
-                    ((_peakHeightUpAnimation.value != 1.0) //30.0
-                        ? _peakHeightUpAnimation.value
-                        : _peakHeightDownAnimation.value),
-                peakWidth: (_peakHeightUpAnimation.value != 0.0 &&
-                        _peakHeightDownAnimation.value != 0.0)
-                    ? height * 35 / 100 //35.0
-                    : 0.0,
-              ),
-              child: Container(
-                height: _value.value * height * 2, // 100.0
-                color: color,
-              ),
-            );
-          },
-        ),
-        Container(
-          height: height, //100.0
-          child: AnimatedBuilder(
+        if (!idle)
+          AnimatedBuilder(
             animation: Listenable.merge([
-              _progressingController,
-              _ringDisappearController,
-              _indicatorMoveWithPeakController,
-              _indicatorTranslateInOutController,
-              _radiusController,
+              _positionController,
+              _springController,
+              _showPeakController,
             ]),
             builder: (BuildContext buildContext, Widget? child) {
-              return Align(
-                alignment: Alignment(
-                  0.0,
-                  (1.0 -
-                      (0.36 * _indicatorTranslateWithPeakAnimation.value) -
-                      (0.64 * _indicatorTranslateAnimation.value)),
+              return ClipPath(
+                clipper: CurveHillClipper(
+                  centreHeight: height,
+                  curveHeight: height / 2 * _springAnimation.value, // 50.0
+                  peakHeight: height *
+                      3 /
+                      10 *
+                      ((_peakHeightUpAnimation.value != 1.0) //30.0
+                          ? _peakHeightUpAnimation.value
+                          : _peakHeightDownAnimation.value),
+                  peakWidth: (_peakHeightUpAnimation.value != 0.0 &&
+                          _peakHeightDownAnimation.value != 0.0)
+                      ? height * 35 / 100 //35.0
+                      : 0.0,
                 ),
-                child: Transform(
-                  transform: Matrix4.identity()
-                    ..rotateZ(_progressingRotateAnimation.value * 5 * pi / 6),
-                  alignment: FractionalOffset.center,
-                  child: CircularProgress(
-                    backgroundColor: backgroundColor,
-                    progressCircleOpacity: _ringOpacityAnimation.value,
-                    innerCircleRadius: height *
-                        15 /
-                        100 * // 15.0
-                        ((_mode != _LiquidPullToRefreshMode.done)
-                            ? _indicatorRadiusWithPeakAnimation.value
-                            : _radiusAnimation.value),
-                    progressCircleBorderWidth: widget.borderWidth,
-                    //2.0
-                    progressCircleRadius: (_ringOpacityAnimation.value != 0.0)
-                        ? (height * 2 / 10) * _ringRadiusAnimation.value //20.0
-                        : 0.0,
-                    startAngle: _progressingStartAngleAnimation.value * pi,
-                    progressPercent: _progressingPercentAnimation.value,
-                  ),
+                child: Container(
+                  height: _value.value * height * 2, // 100.0
+                  color: color,
                 ),
               );
             },
           ),
-        ),
+        if (!idle)
+          Container(
+            height: height, //100.0
+            child: AnimatedBuilder(
+              animation: Listenable.merge([
+                _progressingController,
+                _ringDisappearController,
+                _indicatorMoveWithPeakController,
+                _indicatorTranslateInOutController,
+                _radiusController,
+              ]),
+              builder: (BuildContext buildContext, Widget? child) {
+                return Align(
+                  alignment: Alignment(
+                    0.0,
+                    (1.0 -
+                        (0.36 * _indicatorTranslateWithPeakAnimation.value) -
+                        (0.64 * _indicatorTranslateAnimation.value)),
+                  ),
+                  child: Transform(
+                    transform: Matrix4.identity()
+                      ..rotateZ(_progressingRotateAnimation.value * 5 * pi / 6),
+                    alignment: FractionalOffset.center,
+                    child: CircularProgress(
+                      backgroundColor: backgroundColor,
+                      progressCircleOpacity: _ringOpacityAnimation.value,
+                      innerCircleRadius: height *
+                          15 /
+                          100 * // 15.0
+                          ((_mode != _LiquidPullToRefreshMode.done)
+                              ? _indicatorRadiusWithPeakAnimation.value
+                              : _radiusAnimation.value),
+                      progressCircleBorderWidth: widget.borderWidth,
+                      //2.0
+                      progressCircleRadius: (_ringOpacityAnimation.value != 0.0)
+                          ? (height * 2 / 10) *
+                              _ringRadiusAnimation.value //20.0
+                          : 0.0,
+                      startAngle: _progressingStartAngleAnimation.value * pi,
+                      progressPercent: _progressingPercentAnimation.value,
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
       ],
     );
   }

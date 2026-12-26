@@ -455,8 +455,7 @@ class LiquidPullToRefreshState extends State<LiquidPullToRefresh>
       newValue = math.max(newValue, 1.0 / _kDragSizeFactorLimit);
     _positionController.value =
         newValue.clamp(0.0, 1.0); // this triggers various rebuilds
-    if (_mode == _LiquidPullToRefreshMode.drag &&
-        _valueColor.value!.a == 1.0)
+    if (_mode == _LiquidPullToRefreshMode.drag && _valueColor.value!.a == 1.0)
       _mode = _LiquidPullToRefreshMode.armed;
   }
 

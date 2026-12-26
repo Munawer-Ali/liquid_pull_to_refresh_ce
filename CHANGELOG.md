@@ -4,6 +4,8 @@ First release as `liquid_pull_to_refresh_ce`, a maintained fork of `liquid_pull_
 
 * The child stays at the same place in the widget tree, no re-parenting on every touch at the top.
 * `_dismiss` checks `mounted`.
+* New `enabled` parameter to turn pull-to-refresh off temporarily (#70).
+* Example app uses the Android v2 embedding (#77, #68).
 * Replaced deprecated `withOpacity` / `Color.alpha`.
 * Requires Dart 3.6 / Flutter 3.27.
 

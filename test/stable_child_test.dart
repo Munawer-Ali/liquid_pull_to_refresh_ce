@@ -60,4 +60,29 @@ void main() {
     await tester.pumpAndSettle(const Duration(seconds: 1));
     expect(refreshed, 1);
   });
+
+  testWidgets('enabled: false turns pulling off', (tester) async {
+    var refreshed = 0;
+    Widget app(bool enabled) => MaterialApp(
+          home: Scaffold(
+            body: LiquidPullToRefresh(
+              enabled: enabled,
+              onRefresh: () async => refreshed++,
+              child: ListView(
+                children: List.generate(
+                    30, (i) => SizedBox(height: 50, child: Text('item $i'))),
+              ),
+            ),
+          ),
+        );
+    await tester.pumpWidget(app(false));
+    await tester.fling(find.text('item 2'), const Offset(0, 400), 1000);
+    await tester.pumpAndSettle(const Duration(seconds: 1));
+    expect(refreshed, 0);
+
+    await tester.pumpWidget(app(true));
+    await tester.fling(find.text('item 2'), const Offset(0, 400), 1000);
+    await tester.pumpAndSettle(const Duration(seconds: 1));
+    expect(refreshed, 1);
+  });
 }

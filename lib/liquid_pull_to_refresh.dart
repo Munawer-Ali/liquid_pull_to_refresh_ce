@@ -51,6 +51,7 @@ class LiquidPullToRefresh extends StatefulWidget {
     required this.onRefresh,
     this.color,
     this.backgroundColor,
+    this.enabled = true,
     this.height,
     this.springAnimationDurationInMilliseconds = 1000,
     this.borderWidth = 2.0,
@@ -106,6 +107,12 @@ class LiquidPullToRefresh extends StatefulWidget {
   /// The progress indicator's background color. The current theme's
   /// [ThemeData.canvasColor] by default.
   final Color? backgroundColor;
+
+  /// Whether pulling down starts a refresh. Set it to false to turn
+  /// pull-to-refresh off for a while, for example during a reorder or while
+  /// the user is not allowed to refresh. [LiquidPullToRefreshState.show] still
+  /// works.
+  final bool enabled;
 
   @override
   LiquidPullToRefreshState createState() => LiquidPullToRefreshState();
@@ -255,6 +262,15 @@ class LiquidPullToRefreshState extends State<LiquidPullToRefresh>
   }
 
   bool _handleScrollNotification(ScrollNotification notification) {
+    if (!widget.enabled &&
+        (_mode == null ||
+            _mode == _LiquidPullToRefreshMode.drag ||
+            _mode == _LiquidPullToRefreshMode.armed)) {
+      if (_mode != null) {
+        _dismiss(_LiquidPullToRefreshMode.canceled);
+      }
+      return false;
+    }
     if (notification is ScrollStartNotification &&
         notification.metrics.extentBefore == 0.0 &&
         _mode == null &&

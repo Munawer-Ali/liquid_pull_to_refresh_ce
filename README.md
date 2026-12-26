@@ -9,6 +9,8 @@ A maintained fork of [liquid_pull_to_refresh](https://pub.dev/packages/liquid_pu
 **What's fixed in this fork**
 - Your list is no longer detached and rebuilt on every tap at the top (#78, #69)
 - No `setState` after dispose when the widget is removed mid-animation
+- `enabled: false` turns pull-to-refresh off for a while (#70)
+- Example app builds on current Android (v2 embedding, #77)
 - Current Flutter, no deprecation warnings, tests
 
 ---
@@ -190,6 +192,12 @@ The original package has not had a release since 2022. `liquid_pull_to_refresh_c
 
 **liquid_pull_to_refresh rebuilds my list on every tap?**
 Fixed in `liquid_pull_to_refresh_ce`: the child keeps its place in the widget tree while you pull.
+
+**I can't pull to refresh when the list is short.**
+The list has to be scrollable even when it fits on screen. Give it `physics: const AlwaysScrollableScrollPhysics()`; the same rule applies to Flutter's own `RefreshIndicator`.
+
+**How do I turn pull-to-refresh off for a while?**
+Pass `enabled: false` (for example from your state while a reorder is in progress), and `true` again later.
 
 **Where do I report bugs?**
 On the [issue tracker](https://github.com/Munawer-Ali/liquid_pull_to_refresh_ce/issues).

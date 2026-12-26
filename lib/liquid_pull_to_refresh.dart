@@ -295,16 +295,18 @@ class LiquidPullToRefreshState extends State<LiquidPullToRefresh>
     }
     if (indicatorAtTopNow != _isIndicatorAtTop) {
       if (_mode == _LiquidPullToRefreshMode.drag ||
-          _mode == _LiquidPullToRefreshMode.armed)
+          _mode == _LiquidPullToRefreshMode.armed) {
         _dismiss(_LiquidPullToRefreshMode.canceled);
+      }
     } else if (notification is ScrollUpdateNotification) {
       if (_mode == _LiquidPullToRefreshMode.drag ||
           _mode == _LiquidPullToRefreshMode.armed) {
         if (notification.metrics.extentBefore > 0.0) {
           _dismiss(_LiquidPullToRefreshMode.canceled);
         } else {
-          if (_dragOffset != null)
+          if (_dragOffset != null) {
             _dragOffset = _dragOffset! - notification.scrollDelta!;
+          }
           _checkDragOffset(notification.metrics.viewportDimension);
         }
       }
@@ -318,8 +320,9 @@ class LiquidPullToRefreshState extends State<LiquidPullToRefresh>
     } else if (notification is OverscrollNotification) {
       if (_mode == _LiquidPullToRefreshMode.drag ||
           _mode == _LiquidPullToRefreshMode.armed) {
-        if (_dragOffset != null)
+        if (_dragOffset != null) {
           _dragOffset = _dragOffset! - notification.overscroll / 2.0;
+        }
         _checkDragOffset(notification.metrics.viewportDimension);
       }
     } else if (notification is ScrollEndNotification) {
@@ -467,12 +470,14 @@ class LiquidPullToRefreshState extends State<LiquidPullToRefresh>
         _mode == _LiquidPullToRefreshMode.armed);
     double newValue =
         _dragOffset! / (containerExtent * _kDragContainerExtentPercentage);
-    if (_mode == _LiquidPullToRefreshMode.armed)
+    if (_mode == _LiquidPullToRefreshMode.armed) {
       newValue = math.max(newValue, 1.0 / _kDragSizeFactorLimit);
+    }
     _positionController.value =
         newValue.clamp(0.0, 1.0); // this triggers various rebuilds
-    if (_mode == _LiquidPullToRefreshMode.drag && _valueColor.value!.a == 1.0)
+    if (_mode == _LiquidPullToRefreshMode.drag && _valueColor.value!.a == 1.0) {
       _mode = _LiquidPullToRefreshMode.armed;
+    }
   }
 
   void _show() {

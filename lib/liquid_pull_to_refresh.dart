@@ -4,6 +4,7 @@ import 'dart:async';
 import 'dart:math';
 import 'dart:math' as math;
 
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:liquid_pull_to_refresh_ce/src/circular_progress.dart';
 import 'package:liquid_pull_to_refresh_ce/src/clipper.dart';

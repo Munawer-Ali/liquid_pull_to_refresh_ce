@@ -1,7 +1,7 @@
 name: liquid_pull_to_refresh_ce
 description: >-
   Maintained fork of liquid_pull_to_refresh. Liquid-style animated pull to refresh indicator for Flutter that doesn't rebuild your list on every tap.
-version: 3.1.0
+version: 3.1.1
 repository: https://github.com/Munawer-Ali/liquid_pull_to_refresh_ce
 issue_tracker: https://github.com/Munawer-Ali/liquid_pull_to_refresh_ce/issues
 topics:

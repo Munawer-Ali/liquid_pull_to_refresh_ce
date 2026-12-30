@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Progress Indicator for [LiquidPullToRefresh]
 class CircularProgress extends StatefulWidget {

@@ -1,3 +1,7 @@
+## [3.1.1]
+
+* Imports `package:flutter/widgets.dart` wherever Material isn't needed, so the package analyzes cleanly on Flutter 3.47+ (Material moving to `material_ui`) and still supports older Flutter versions.
+
 ## [3.1.0]
 
 First release as `liquid_pull_to_refresh_ce`, a maintained fork of `liquid_pull_to_refresh` 3.0.1.

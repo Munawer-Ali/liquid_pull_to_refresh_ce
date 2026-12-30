@@ -4,7 +4,7 @@
 
 A maintained fork of [liquid_pull_to_refresh](https://pub.dev/packages/liquid_pull_to_refresh) by Ayush Agarwal, which has not been released since January 2022. Same API.
 
-**Switching from liquid_pull_to_refresh:** change the dependency to `liquid_pull_to_refresh_ce: ^3.1.0` and imports to `package:liquid_pull_to_refresh_ce/liquid_pull_to_refresh.dart`.
+**Switching from liquid_pull_to_refresh:** change the dependency to `liquid_pull_to_refresh_ce: ^3.1.2` and imports to `package:liquid_pull_to_refresh_ce/liquid_pull_to_refresh.dart`.
 
 **What's fixed in this fork**
 - Your list is no longer detached and rebuilt on every tap at the top (#78, #69)
@@ -64,7 +64,7 @@ Add this to your package's `pubspec.yaml` file:
 
 ```yaml
 dependencies:
-  liquid_pull_to_refresh_ce: ^3.0.1
+  liquid_pull_to_refresh_ce: ^3.1.2
 ```
 
 ### 2. Install it
@@ -184,6 +184,8 @@ This project follows the [all-contributors](https://github.com/all-contributors/
 # License
 Liquid-Pull-To-Refresh is licensed under `MIT license`. View [license](https://github.com/aagarwal1012/Liquid-Pull-To-Refresh/blob/master/LICENSE).
 
+
+<img src="https://raw.githubusercontent.com/Munawer-Ali/liquid_pull_to_refresh_ce/main/screenshots/liquid_pull_to_refresh.png" width="360" alt="LiquidPullToRefresh while pulling down" />
 
 ## FAQ
 
